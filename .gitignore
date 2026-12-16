@@ -3,3 +3,8 @@ __pycache__/
 /dist/
 *.blend[0-9]*
 .DS_Store
+.venv/
+.ruff_cache/
+.pytest_cache/
+*.blend
+/tests/warp/form_warp_*.png

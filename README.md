@@ -42,11 +42,7 @@ Share only files and images you have permission to publish.
 The [extension source](form_warp/) is licensed under [GPL-3.0-or-later](LICENSE).
 See the [release notes](CHANGELOG.md).
 
-To build from source, open a terminal in the extension source directory
-containing `blender_manifest.toml`. With Blender on your PATH, run
-
-```sh
-mkdir -p ../dist
-blender --factory-startup --command extension build --output-filepath ../dist/form-warp-1.0.0-rc.3.zip
-blender --factory-startup --command extension validate ../dist/form-warp-1.0.0-rc.3.zip
-```
+To build the installer from the repository root, run `python3 tests/build.py`
+with Python 3.11 or newer and Blender on your PATH. The validated ZIP
+goes into `dist/`. See [Contributing](CONTRIBUTING.md) for development
+setup and [testing](tests/README.md) for verification in Blender.

@@ -1,0 +1,27 @@
+#!/bin/sh
+# Refuse a push when a commit being pushed fails the gate or adds type errors.
+# The gate runs on that commit's own tree, not on the working files.
+# Enable once per clone: git config core.hooksPath .githooks
+set -eu
+checked=""
+while read -r _ sha _ _; do
+    case "$sha" in *[!0]*) ;; *) continue ;; esac            # a deleted ref has nothing to check
+    case " $checked " in *" $sha "*) continue ;; esac
+    checked="$checked $sha"
+    if ! git cat-file -e "$sha:tests/gate.sh" 2>/dev/null; then
+        # A commit whose own history never added the gate predates it; one that removed it does not.
+        if [ -z "$(git log --diff-filter=A --format=%H -1 "$sha" -- tests/gate.sh)" ]; then
+            continue
+        fi
+        echo "pre-push: commit $sha has no tests/gate.sh; nothing was pushed" >&2
+        exit 1
+    fi
+    tree=$(mktemp -d)
+    trap 'rm -rf "$tree"' EXIT
+    git archive "$sha" | tar -x -C "$tree"
+    if ! "$tree/tests/gate.sh" --types; then
+        echo "pre-push: commit $sha fails the gate; nothing was pushed" >&2
+        exit 1
+    fi
+    rm -rf "$tree"
+done

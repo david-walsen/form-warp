@@ -1,0 +1,4 @@
+# Pinned pure checks. The native journey uses Blender’s bundled NumPy.
+numpy==2.5.3
+ruff==0.17.4
+pyright==1.1.414

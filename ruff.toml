@@ -1,0 +1,8 @@
+# Lint configuration for tests/check.py. tests/requirements-check.txt pins this version.
+required-version = "==0.17.4"
+target-version = "py313"
+include = ["form_warp/**/*.py", "tests/**/*.py"]
+
+[lint]
+# Defect rules only: pyflakes and syntax errors. Style rules stay off.
+select = ["F", "E9"]
