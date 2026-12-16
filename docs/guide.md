@@ -8,9 +8,10 @@ in Blender’s mesh Edit Mode.
 
 Form Warp requires Blender 4.2 or newer.
 
-1. Download **form-warp-1.0.0-rc.3.zip** from the assets on the
-   [Releases page](https://github.com/david-walsen/form-warp/releases).
-   Leave the ZIP intact. The automatic source archives cannot be installed directly.
+1. Look for **form-warp-1.0.0-rc.3.zip** under
+   [Releases](https://github.com/david-walsen/form-warp/releases). If the installer
+   is unavailable, [build it from source](../README.md#source-and-license).
+   Leave the installer zipped. The automatic source archives cannot be installed directly.
 2. In Blender, open **Preferences → Get Extensions**. Choose **Install from Disk**
    from the menu and select the ZIP. If you’re updating, finish any active warp
    first and choose the same local repository as your current installation.
