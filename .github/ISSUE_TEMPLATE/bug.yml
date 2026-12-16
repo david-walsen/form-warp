@@ -1,0 +1,48 @@
+name: Bug report
+description: Report an unexpected result, error or crash in Form Warp.
+labels: ["needs-triage"]
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Blender version, Form Warp version and operating system
+      placeholder: Blender 5.2.2, Form Warp 1.0.0-rc.3, Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: guide
+    attributes:
+      label: Which guide was active?
+      description: The name appears above the buttons in the viewport.
+      options:
+        - Curve
+        - Sheet
+        - Fitted cage
+        - Box cage
+        - Several guides
+        - Other or unsure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Start with the mesh and what you selected. Include any relevant modifiers or shape keys.
+      placeholder: |
+        1. Add a grid and select all vertices in Edit Mode.
+        2. Choose Mesh → Form Warp.
+        3. Select the center control and …
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the error message if one appeared.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Screenshot, recording or small example
+      description: Optional. Remove private information from files and logs. Share only work you have permission to publish.

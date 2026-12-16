@@ -1,0 +1,23 @@
+name: Feature request
+description: Describe a modeling task you would like Form Warp to make easier.
+labels: ["needs-triage"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to shape?
+      description: Tell us about your mesh, selection and the result you want.
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Where does the current workflow get in your way?
+      description: If you have a workaround, tell us what it involves.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How would you like it to work?
+      description: Optional. Sketches and screenshots are welcome. Share only work you have permission to publish.

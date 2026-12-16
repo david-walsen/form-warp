@@ -1,0 +1,21 @@
+schema_version = "1.0.0"
+id = "form_warp"
+version = "1.0.0-rc.3"
+name = "Form Warp"
+tagline = "Shape meshes with editable curve, sheet and cage guides"
+maintainer = "David Walsen"
+type = "add-on"
+website = "https://github.com/david-walsen/form-warp"
+support = "https://github.com/david-walsen/form-warp/issues"
+tags = ["Modeling", "Mesh"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 David Walsen"]
+
+[build]
+paths_exclude_pattern = [
+    "__pycache__/",
+    ".*",
+    "/*.zip",
+    "*.blend[1-9]",
+]
